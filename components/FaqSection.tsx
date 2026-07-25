@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
@@ -52,6 +52,7 @@ export default function FaqSection() {
         <div className="space-y-4">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
+            const faqId = `faq-answer-${idx}`;
             return (
               <div
                 key={idx}
@@ -59,12 +60,15 @@ export default function FaqSection() {
               >
                 <button
                   onClick={() => toggleFaq(idx)}
-                  className="w-full p-6 text-left flex justify-between items-center gap-4 hover:bg-slate-50/80 transition-colors"
+                  aria-expanded={isOpen}
+                  aria-controls={faqId}
+                  className="w-full p-6 text-left flex justify-between items-center gap-4 hover:bg-slate-50/80 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 >
                   <span className="text-base sm:text-lg font-bold text-slate-900">
                     {faq.question}
                   </span>
                   <ChevronDown
+                    aria-hidden="true"
                     className={`w-5 h-5 text-blue-600 shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
@@ -72,7 +76,10 @@ export default function FaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                  <div
+                    id={faqId}
+                    className="px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100"
+                  >
                     {faq.answer}
                   </div>
                 )}

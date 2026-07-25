@@ -73,13 +73,18 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
       <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
         <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-6 text-white flex justify-between items-center">
           <div>
-            <h3 className="text-xl font-bold">Request Enterprise Consultation</h3>
+            <h3 id="modal-title" className="text-xl font-bold">Request Enterprise Consultation</h3>
             <p className="text-xs text-blue-100 mt-1">Get custom program pricing and tailored curriculums for your team.</p>
           </div>
           <button
@@ -87,7 +92,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
             className="p-1.5 rounded-full hover:bg-white/20 transition-colors text-white"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -96,7 +101,7 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
           {status.type === 'success' ? (
             <div className="text-center py-8 space-y-4">
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-10 h-10" />
+                <CheckCircle2 className="w-10 h-10" aria-hidden="true" />
               </div>
               <h4 className="text-2xl font-bold text-slate-900">Request Received!</h4>
               <p className="text-slate-600 text-sm max-w-md mx-auto">{status.message}</p>
@@ -110,18 +115,19 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {status.type === 'error' && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2" role="alert">
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{status.message}</span>
                 </div>
               )}
 
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                <label htmlFor="fullName" className="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                  <User className="w-4 h-4 absolute left-3 top-3 text-slate-400" aria-hidden="true" />
                   <input
+                    id="fullName"
                     type="text"
                     required
                     name="fullName"
@@ -136,10 +142,11 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
               {/* Work Email & Phone Number Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
+                  <label htmlFor="workEmail" className="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Mail className="w-4 h-4 absolute left-3 top-3 text-slate-400" aria-hidden="true" />
                     <input
+                      id="workEmail"
                       type="email"
                       required
                       name="workEmail"
@@ -152,10 +159,11 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+                  <label htmlFor="phoneNumber" className="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Phone className="w-4 h-4 absolute left-3 top-3 text-slate-400" aria-hidden="true" />
                     <input
+                      id="phoneNumber"
                       type="tel"
                       required
                       name="phoneNumber"
@@ -171,10 +179,11 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
               {/* Company & Team Size Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Company Name *</label>
+                  <label htmlFor="companyName" className="block text-xs font-semibold text-slate-700 mb-1">Company Name *</label>
                   <div className="relative">
-                    <Building className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Building className="w-4 h-4 absolute left-3 top-3 text-slate-400" aria-hidden="true" />
                     <input
+                      id="companyName"
                       type="text"
                       required
                       name="companyName"
@@ -187,8 +196,9 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Team Size to Upskill</label>
+                  <label htmlFor="teamSize" className="block text-xs font-semibold text-slate-700 mb-1">Team Size to Upskill</label>
                   <select
+                    id="teamSize"
                     name="teamSize"
                     value={formData.teamSize}
                     onChange={handleChange}
@@ -204,8 +214,9 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
 
               {/* Program Interest */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Primary Track of Interest</label>
+                <label htmlFor="programInterest" className="block text-xs font-semibold text-slate-700 mb-1">Primary Track of Interest</label>
                 <select
+                  id="programInterest"
                   name="programInterest"
                   value={formData.programInterest}
                   onChange={handleChange}
@@ -220,8 +231,9 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Additional Requirements / Notes</label>
+                <label htmlFor="message" className="block text-xs font-semibold text-slate-700 mb-1">Additional Requirements / Notes</label>
                 <textarea
+                  id="message"
                   rows={2}
                   name="message"
                   value={formData.message}
@@ -239,12 +251,12 @@ export default function LeadForm({ isOpen, onClose }: LeadFormProps) {
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                     <span>Submitting Request...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Submit Consultation Request</span>
                   </>
                 )}
